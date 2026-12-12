@@ -64,6 +64,8 @@ th {
 
 img {
   max-width: 100%;
+  height: auto; 
+  display: block;
   border-radius: var(--border-radius);
 }
 
@@ -143,7 +145,7 @@ img {
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px) , 1fr));
   gap: 1.2rem;
   margin: 1.5rem 0;
 }
@@ -229,16 +231,54 @@ a[href^="http"]::after {
   font-weight: bold;
 }
 
-
-@media (max-width: 600px) {
-  #site-header h1 {
-    font-size: 1.4rem;
+@media (max-width: 900px) {
+  .page-wrap {
+    padding: 1.5rem 1.25rem 2.5rem 1.25rem;
   }
-  .about-flex {
-    flex-direction: column;
+
+  .hero {
+    padding: 1.3rem 1.4rem;
+  }
+
+  .main-nav a {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.95rem;
   }
 }
 
+
+@media (max-width: 600px) {
+  #site-header {
+    padding: 1rem;
+  }
+
+  #site-header h1 {
+    font-size: 1.35rem;
+  }
+
+  .page-wrap {
+    padding: 1.25rem 1rem 2.25rem 1rem;
+  }
+
+  .hero,
+  .card {
+    padding: 1rem 1.1rem;
+  }
+
+  .about-flex {
+    flex-direction: column;
+  }
+
+  .about-flex .bio {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  #site-footer {
+    padding: 1rem 0.9rem;
+    font-size: 0.9rem;
+  }
+}
 
 
 .quiz-timer-bar {
